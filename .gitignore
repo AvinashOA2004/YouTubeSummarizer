@@ -1,0 +1,10 @@
+.venv/
+.vscode/
+__pycache__/
+*.pyc
+.DS_Store
+flask_log.txt
+test*.py
+debug*.py
+debug_*.txt
+*.pdf

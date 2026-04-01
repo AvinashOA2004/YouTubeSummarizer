@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Video Summarizer | Intelligent Insights</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="background-blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <nav>
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>EduSumm<strong>AI</strong></span>
+        </div>
+        <div class="nav-links">
+        </div>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Intelligent YouTube Video <span>Summarizer</span></h1>
+            <p>Get time-stamped insights, topic detection, and emotion analysis in seconds.</p>
+        </header>
+
+        <section class="input-container">
+            <div class="card glass">
+                <div class="input-group">
+                    <label for="url1">First YouTube Video URL</label>
+                    <input type="text" id="url1" placeholder="https://www.youtube.com/watch?v=..." required>
+                </div>
+
+                <div class="input-group" id="container-url2" style="display: none;">
+                    <label for="url2">Second YouTube Video URL</label>
+                    <input type="text" id="url2" placeholder="https://www.youtube.com/watch?v=...">
+                </div>
+
+                <div class="controls-row">
+                    <div class="control-item">
+                        <label>Summary Length</label>
+                        <select id="summary-length">
+                            <option value="Short">Short</option>
+                            <option value="Medium" selected>Medium</option>
+                            <option value="Detailed">Detailed</option>
+                        </select>
+                    </div>
+
+                    <div class="control-item toggle-item">
+                        <label for="study-mode">Study Notes Mode</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="study-mode">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="control-item toggle-item">
+                        <label for="compare-mode">Compare Videos</label>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="compare-mode" onchange="toggleCompareMode()">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="summarize-btn" onclick="startSummarization()">
+                    <span class="btn-text">Generate Intelligence</span>
+                    <div class="loader" style="display: none;"></div>
+                </button>
+            </div>
+        </section>
+
+        <section id="results-section" class="results-container" style="display: none;">
+            <!-- Single Result or Comparison Result will be injected here -->
+        </section>
+
+        </section>
+
+        <section id="error-section" class="error-container" style="display: none;">
+            <div class="error-card glass">
+                <i class="fas fa-exclamation-triangle"></i>
+                <p id="error-message"></p>
+            </div>
+        </section>
+
+        <!-- Flashcard Modal -->
+        <div id="flashcard-modal" class="modal-overlay">
+            <div class="modal-content">
+                <span class="close-modal" onclick="closeFlashcards()">&times;</span>
+                <div class="flashcard" onclick="flipCard()">
+                    <div class="flashcard-inner">
+                        <div class="card-front">
+                            <h4 id="card-heading">Topic</h4>
+                            <p>Click to reveal answer</p>
+                        </div>
+                        <div class="card-back">
+                            <p id="card-body">Detailed study point would go here...</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flashcard-nav">
+                    <button class="nav-btn" onclick="prevCard(event)"><i class="fas fa-chevron-left"></i></button>
+                    <span class="card-counter"><span id="current-card">1</span> / <span id="total-cards">5</span></span>
+                    <button class="nav-btn" onclick="nextCard(event)"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 EduSummAI - Intelligent Academic Project Demonstration</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=2"></script>
+</body>
+</html>
